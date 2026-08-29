@@ -58,10 +58,9 @@ public class EnvironmentVariables implements TestRule {
 	 * @return the rule itself.
      */
 	public EnvironmentVariables set(String name, String value) {
+		writeVariableToBuffer(name, value);
 		if (statementIsExecuting)
 			writeVariableToEnvMap(name, value);
-		else
-			writeVariableToBuffer(name, value);
 		return this;
 	}
 
